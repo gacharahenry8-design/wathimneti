@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Navbar</title>
+    <link rel="stylesheet" href="{% static 'assets/main.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">WathiMneti</div>
+
+    <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Products</a></li>
+        <li><a href="#">Sell</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+
+    <div class="signup-container">
+        <a href="#" class="signup-btn">Sign Up</a>
+        <a href="#" class="login-btn">Log In</a>
+    </div>
+</nav>
+
+</body>
+</html>

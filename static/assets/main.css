@@ -1,0 +1,101 @@
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.navbar{
+    background-color: brown;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 100px;
+    position: relative;
+}
+
+.logo{
+    position: absolute;
+    left: 40px;
+    color: gold;
+    font-size: 36px;
+    font-weight: 800;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.4);
+}
+.nav-links{
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-links a{
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+}
+
+.nav-links a:hover{
+    color: gold;
+}
+.navbar{
+    background-color: brown;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 100px;
+    position: relative;
+}
+
+/* Logo stays on the left */
+.logo{
+    position: absolute;
+    left: 40px;
+    font-size: 26px;
+    font-weight: 800;
+    color: gold;
+}
+
+/* Center the menu */
+.nav-links{
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    padding: 0;
+    margin: 0;
+}
+
+/* Sign Up button on the right */
+.signup-container{
+    position: absolute;
+    right: 40px;  /* moves it a bit left from the edge */
+}
+
+.signup-btn{
+    background-color: gold;
+    color: brown;
+    padding: 8px 16px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.signup-btn:hover{
+    background-color: #ffd700;
+}
+
+.login-btn {
+    background-color: brown;
+    color: gold;
+    padding: 8px 16px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+    margin-left: 15px; /* space between Sign Up and Login */
+}
+
+.login-btn:hover {
+    background-color: #5c2e00; /* slightly darker brown on hover */
+    color: gold;
+}
