@@ -8,18 +8,19 @@ body{
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 45px 100px;
+    padding: 15px 100px;
     position: relative;
 }
 
 .logo{
     position: absolute;
     left: 40px;
-    color: gold;
-    font-size: 36px;
+    font-size: 26px;
     font-weight: 800;
+    color: gold;
     text-shadow: 2px 2px 5px rgba(0,0,0,0.4);
 }
+
 .nav-links{
     list-style: none;
     display: flex;
@@ -37,37 +38,10 @@ body{
 .nav-links a:hover{
     color: gold;
 }
-.navbar{
-    background-color: brown;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 15px 100px;
-    position: relative;
-}
 
-/* Logo stays on the left */
-.logo{
-    position: absolute;
-    left: 40px;
-    font-size: 26px;
-    font-weight: 800;
-    color: gold;
-}
-
-/* Center the menu */
-.nav-links{
-    list-style: none;
-    display: flex;
-    gap: 30px;
-    padding: 0;
-    margin: 0;
-}
-
-/* Sign Up button on the right */
 .signup-container{
     position: absolute;
-    right: 40px;  /* moves it a bit left from the edge */
+    right: 40px;
 }
 
 .signup-btn{
@@ -92,10 +66,256 @@ body{
     font-weight: bold;
     text-decoration: none;
     transition: 0.3s;
-    margin-left: 15px; /* space between Sign Up and Login */
+    margin-left: 15px;
 }
 
 .login-btn:hover {
-    background-color: #5c2e00; /* slightly darker brown on hover */
+    background-color: #5c2e00;
     color: gold;
+}
+
+/* ---- FORM STYLES ---- */
+.form-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 70px);
+    background: #f5ebe0;
+}
+
+form {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+form h2 {
+    text-align: center;
+    color: brown;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+form label {
+    font-size: 14px;
+    color: #555;
+    font-weight: 600;
+}
+
+form input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s;
+    box-sizing: border-box;
+}
+
+form input:focus {
+    border-color: brown;
+    box-shadow: 0 0 0 3px rgba(165, 42, 42, 0.15);
+}
+
+form button {
+    background: brown;
+    color: gold;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-top: 8px;
+}
+
+form button:hover {
+    background: #5c2e00;
+}
+.dashboard-wrapper {
+    padding: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.dashboard-wrapper h1 {
+    color: brown;
+    margin-bottom: 24px;
+}
+
+.dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.dashboard-table th {
+    background: brown;
+    color: gold;
+    padding: 14px 16px;
+    text-align: left;
+}
+
+.dashboard-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #eee;
+    color: #333;
+    vertical-align: middle;
+}
+
+.edit-row {
+    display: none;
+    background: #fff8f0;
+}
+
+.edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 500px;
+}
+
+.edit-form label {
+    font-weight: bold;
+    color: #555;
+    font-size: 13px;
+}
+
+.thumb {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.save-btn {
+    background: brown;
+    color: gold;
+    padding: 6px 14px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    font-size: 14px;
+}
+
+.cancel-btn {
+    background: #aaa;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    font-size: 14px;
+    margin-left: 6px;
+}
+.products-wrapper {
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    color: brown;
+    font-size: 28px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 24px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 16px;
+}
+
+.product-info h3 {
+    color: #1a1a2e;
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.product-info .category {
+    color: brown;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    text-transform: capitalize;
+}
+
+.product-info .description {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.product-info .price {
+    color: brown;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.add-to-cart {
+    width: 100%;
+    background: brown;
+    color: gold;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.add-to-cart:hover {
+    background: #5c2e00;
+}
+.auth-link {
+    text-align: center;
+    font-size: 14px;
+    color: #555;
+}
+
+.auth-link a {
+    color: brown;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
 }

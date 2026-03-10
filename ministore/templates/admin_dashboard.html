@@ -1,0 +1,135 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{% static 'assets/main.css' %}">
+</head>
+<body>
+
+<!-- Upload Form -->
+<div class="form-wrapper">
+   <form method="POST" action="{% url 'admin_dashboard' %}" enctype="multipart/form-data">
+        {% csrf_token %}
+        <h2>Upload Product</h2>
+
+        {% for message in messages %}
+            <p class="success-msg">{{ message }}</p>
+        {% endfor %}
+
+        <label>Product Image</label>
+        <input type="file" name="image" accept="image/*">
+
+        <label>Title</label>
+        <input type="text" name="title" placeholder="Product name" required>
+
+        <label>Category</label>
+        <select name="category">
+            <option value="electronics">Electronics</option>
+            <option value="clothing">Clothing</option>
+            <option value="food">Food</option>
+            <option value="furniture">Furniture</option>
+            <option value="other">Other</option>
+        </select>
+
+        <label>Price (Ksh)</label>
+        <input type="number" name="price" placeholder="e.g. 1500" step="0.01" required>
+
+        <label>Description</label>
+        <textarea name="description" rows="4" placeholder="Describe the product..."></textarea>
+
+
+        <button type="submit">Upload Product</button>
+    </form>
+</div>
+
+<!-- Products Table -->
+<div class="dashboard-wrapper">
+    <h2>All Products</h2>
+    <table class="dashboard-table">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr id="row-{{ item.id }}">
+                <td>
+                    {% if item.image %}
+                        <img class="thumb" src="{{ item.image.url }}">
+                    {% else %}
+                        No image
+                    {% endif %}
+                </td>
+                <td>{{ item.title }}</td>
+                <td>{{ item.category }}</td>
+                <td>Ksh {{ item.price }}</td>
+                <td>
+                    <button class="edit-btn" onclick="toggleEdit({{ item.id }})">Edit</button>
+                    <a href="{% url 'delete_item' item.id %}" class="delete-btn" onclick="return confirm('Delete this item?')">Delete</a>
+                </td>
+            </tr>
+
+            <tr class="edit-row" id="edit-{{ item.id }}">
+                <td colspan="5">
+                    <form method="POST" action="{% url 'edit_item' item.id %}" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="edit-form">
+                            <label>Title</label>
+                            <input type="text" name="title" value="{{ item.title }}" required>
+
+                            <label>Category</label>
+                            <select name="category">
+                                <option value="electronics" {% if item.category == 'electronics' %}selected{% endif %}>Electronics</option>
+                                <option value="clothing" {% if item.category == 'clothing' %}selected{% endif %}>Clothing</option>
+                                <option value="food" {% if item.category == 'food' %}selected{% endif %}>Food</option>
+                                <option value="furniture" {% if item.category == 'furniture' %}selected{% endif %}>Furniture</option>
+                                <option value="other" {% if item.category == 'other' %}selected{% endif %}>Other</option>
+                            </select>
+
+                            <label>Price (Ksh)</label>
+                            <input type="number" name="price" value="{{ item.price }}" step="0.01" required>
+
+                            <label>Description</label>
+                            <textarea name="description" rows="3">{{ item.description }}</textarea>
+
+                            <label>Image {% if item.image %}(leave blank to keep current){% endif %}</label>
+                            {% if item.image %}
+                                <img class="thumb" src="{{ item.image.url }}">
+                            {% endif %}
+                            <input type="file" name="image" accept="image/*">
+
+                            <div>
+                                <button type="submit" class="save-btn">Save</button>
+                                <button type="button" class="cancel-btn" onclick="toggleEdit({{ item.id }})">Cancel</button>
+                            </div>
+                        </div>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No products yet. Upload one above!</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function toggleEdit(id) {
+        const editRow = document.getElementById('edit-' + id);
+        const isVisible = editRow.style.display === 'table-row';
+        document.querySelectorAll('.edit-row').forEach(r => r.style.display = 'none');
+        if (!isVisible) editRow.style.display = 'table-row';
+    }
+</script>
+
+</body>
+</html>

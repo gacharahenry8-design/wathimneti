@@ -14,14 +14,18 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.contrib import admin
-from django.urls import path, include
 
-from ministore import views
+from django.urls import path
+from . import views
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('',views.home,name='home'),
-    path('admin/',views.admin,name='admin'),
-    path('',views.sign_up,name='sign_up'),
-]
+    path('', views.home, name='home'),
+    path('signup/', views.signup, name='signup'),
+    path('login/', views.login_view, name='login'),
+    path('logout/', views.logout_view, name='logout'),
+    path('dashboard/', views.admin_dashboard, name='admin_dashboard'),
+    path('dashboard/edit/<int:item_id>/', views.edit_item, name='edit_item'),
+    path('dashboard/delete/<int:item_id>/', views.delete_item, name='delete_item'),
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

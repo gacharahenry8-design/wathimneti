@@ -21,10 +21,31 @@
     </ul>
 
     <div class="signup-container">
-        <a href="#" class="signup-btn">Sign Up</a>
+        <a href="{% url 'signup' %}" class="signup-btn">Sign Up</a>
         <a href="#" class="login-btn">Log In</a>
+        <a href="{% url 'logout' %}" class="login-btn">Log Out</a>
     </div>
 </nav>
-
+<div class="products-wrapper">
+    <h2 class="section-title">Our Products</h2>
+    <div class="products-grid">
+        {% for item in items %}
+        <div class="product-card">
+            {% if item.image %}
+                <img src="{{ item.image.url }}" alt="{{ item.title }}">
+            {% endif %}
+            <div class="product-info">
+                <h3>{{ item.title }}</h3>
+                <p class="category">{{ item.category }}</p>
+                <p class="description">{{ item.description }}</p>
+                <p class="price">Ksh {{ item.price }}</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+        {% empty %}
+            <p>No products available yet.</p>
+        {% endfor %}
+    </div>
+</div>
 </body>
 </html>

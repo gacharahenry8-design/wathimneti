@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="{% static 'assets/main.css' %}">
+</head>
+<body>
+
+<div class="form-wrapper">
+    <form method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+        <h2>Log In</h2>
+
+        {% for message in messages %}
+            <p style="color:red;">{{ message }}</p>
+        {% endfor %}
+
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Enter username" required>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required>
+
+        <button type="submit">Log In</button>
+        <a href="{% url 'signup' %}" class="back-link">Don't have an account? Sign Up</a>
+    </form>
+</div>
+
+</body>
+</html>
