@@ -32,4 +32,5 @@ urlpatterns = [
     path('dashboard/', views.admin_dashboard, name='admin_dashboard'),
     path('item/edit/<int:item_id>/', views.edit_item, name='edit_item'),
     path('item/delete/<int:item_id>/', views.delete_item, name='delete_item'),
+    path('payment/<int:id>/', views.payment, name='payment')
 ]

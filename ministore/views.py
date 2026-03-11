@@ -102,3 +102,7 @@ def delete_item(request, item_id):
     item.delete()
     messages.success(request, 'Product deleted!')
     return redirect('admin_dashboard')
+
+def payment(request, id):
+    item = Item.objects.get(id=id)
+    return render(request, 'payment.html', {'item': item})

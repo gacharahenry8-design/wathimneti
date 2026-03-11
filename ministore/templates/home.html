@@ -35,11 +35,17 @@
                 <img src="{{ item.image.url }}" alt="{{ item.title }}">
             {% endif %}
             <div class="product-info">
-                <h3>{{ item.title }}</h3>
-                <p class="category">{{ item.category }}</p>
-                <p class="description">{{ item.description }}</p>
-                <p class="price">Ksh {{ item.price }}</p>
-                <button class="add-to-cart">Add to Cart</button>
+                    <h3>{{ item.title }}</h3>
+                    <p class="category">{{ item.category }}</p>
+                    <p class="description">{{ item.description }}</p>
+                    <p class="price">Ksh {{ item.price }}</p>
+
+                        <form action="{% url 'payment' item.id %}" method="POST">
+                            {% csrf_token %}
+                            <button type="submit" class="add-to-cart">
+                                Pay Now
+                            </button>
+                        </form>
             </div>
         </div>
         {% empty %}

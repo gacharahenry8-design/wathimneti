@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pay with M-Pesa</title>
+    <link rel="stylesheet" href="{% static 'assets/main.css' %}">
+</head>
+<body class="payment-viewport">
+    <div class="payment-card-centered">
+        <h3 class="brand-title">M-Pesa</h3>
+        <p class="subtitle">Complete your payment for <strong>{{ item.name }}</strong></p>
+
+        <form action="" method="POST">
+            {% csrf_token %}
+            <div class="field-container">
+                <input type="text" name="phone" placeholder="Phone Number" required>
+            </div>
+            <div class="field-container">
+                <input type="number" name="amount" value="{{ item.price }}" readonly>
+            </div>
+            <button type="submit" class="pay-btn">Confirm & Pay</button>
+        </form>
+    </div>
+</body>
+</html>
