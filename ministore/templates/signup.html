@@ -10,7 +10,8 @@
 <body>
 
     <div class="form-wrapper">
-      <form class="user-form">
+      <form class="user-form" method="POST" action="{% url 'signup' %}">
+        {% csrf_token %}
             <h2>Create Account</h2>
 
             <label for="username">Username</label>

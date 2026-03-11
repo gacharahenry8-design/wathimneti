@@ -14,6 +14,7 @@ def home(request):
     items = Item.objects.all()
     return render(request, 'home.html', {'items': items})
 
+
 def signup(request):
     if request.user.is_authenticated:
         return redirect('home')
@@ -22,29 +23,25 @@ def signup(request):
         email = request.POST['email']
         password1 = request.POST['password']
         password2 = request.POST['confirm-password']
+
         if password1 != password2:
             messages.error(request, 'Passwords do not match')
             return redirect('signup')
+
         if User.objects.filter(username=username).exists():
             messages.error(request, 'Username already taken')
             return redirect('signup')
+
+
         user = User.objects.create_user(username=username, email=email, password=password1)
-        user.save()
-        login(request, user)
+
+
+        login(request, user, backend='django.contrib.auth.backends.ModelBackend')
+
         messages.success(request, 'Account created!')
         return redirect('home')
-    return render(request, 'signup.html')
-def register(request):
-    if request.method == "POST":
-        form = RegisterForm(request.POST)
-        if form.is_valid():
-            user = form.save()
-            login(request, user)
-            return redirect("home")   # redirect to homepage
-    else:
-        form = RegisterForm()
 
-    return render(request, "register.html", {"form": form})
+    return render(request, 'signup.html')
 
 def login_view(request):
     if request.method == "POST":
