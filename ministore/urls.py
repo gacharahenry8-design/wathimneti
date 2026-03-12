@@ -20,17 +20,17 @@ from . import views
 from django.conf import settings
 from django.conf.urls.static import static
 
-from django.urls import path
-from . import views
-
 urlpatterns = [
     path('', views.home, name='home'),
     path('signup/', views.signup, name='signup'),
-    path('register/', views.signup, name='register'),
+    path('register/', views.signup, name='register'),  # Optional: you may keep one
     path('login/', views.login_view, name='login'),
     path('logout/', views.logout_view, name='logout'),
     path('dashboard/', views.admin_dashboard, name='admin_dashboard'),
     path('item/edit/<int:item_id>/', views.edit_item, name='edit_item'),
     path('item/delete/<int:item_id>/', views.delete_item, name='delete_item'),
-    path('payment/<int:id>/', views.payment, name='payment')
+    path('payment/<int:id>/', views.payment, name='payment'),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

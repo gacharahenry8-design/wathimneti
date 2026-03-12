@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'ministore',
+    'django_daraja',
 ]
 
 MIDDLEWARE = [
@@ -131,3 +132,17 @@ LOGIN_REDIRECT_URL = '/'
 
 LOGIN_REDIRECT_URL = '/'
 LOGIN_URL = '/login/'
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+MPESA_ENVIRONMENT = 'sandbox'
+MPESA_CONSUMER_KEY = 'nU82oHUX7BMZf69IGqzxmT18cTGPKuopiQDFyNpnA5rfxKrO'
+MPESA_CONSUMER_SECRET = 'AjP8bmiNa0TdSVbWMkvdanIcn0nM335fKzVJF3NPAdSFmAeemA6I4PuNh7l0gMU7'
+MPESA_SHORTCODE = '174379'
+MPESA_EXPRESS_SHORTCODE = '174379'
+MPESA_SHORTCODE_TYPE = 'paybill'
+MPESA_PASSKEY = 'bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919'
+MPESA_INITIATOR_USERNAME = 'testapi'
+MPESA_INITIATOR_SECURITY_CREDENTIALS = 'Safaricom123!!'
+

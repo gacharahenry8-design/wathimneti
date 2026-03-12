@@ -1,11 +1,12 @@
-from django.contrib.auth import login, authenticate, logout, get_user_model
-from django.shortcuts import render, redirect
-from django.contrib.auth import login
 from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth import login, authenticate, logout, get_user_model
 from django.contrib.auth.decorators import login_required
-from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
-from .models import Item, Product
+from django.contrib import messages
+
+from .models import Item, Product, Payment
+from django_daraja.mpesa.core import MpesaClient
+from django.conf import settings
 
 User = get_user_model()
 
@@ -103,6 +104,41 @@ def delete_item(request, item_id):
     messages.success(request, 'Product deleted!')
     return redirect('admin_dashboard')
 
+@login_required(login_url='login')
 def payment(request, id):
-    item = Item.objects.get(id=id)
+    item = get_object_or_404(Item, pk=id)
+    if request.method == 'POST':
+        phone = request.POST.get('phone', '').strip()
+        amount = item.price
+
+
+        if not phone:
+            messages.error(request, 'Phone number is required.')
+            return render(request, 'payment.html', {'item': item})
+
+
+        payment_record = Payment.objects.create(
+            user=request.user,
+            item=item,
+            phone=phone,
+            amount=amount
+        )
+
+
+        cl = MpesaClient()
+
+        response = cl.stk_push(
+            phone_number=phone,
+            amount=int(amount),
+            account_reference='Wathimneti Purchase',
+            transaction_desc=f'Payment for {item.title}',
+            callback_url='https://yourdomain.com/mpesa/callback/'
+        )
+
+        payment_record.checkout_request_id = response.checkout_request_id or ''
+        payment_record.save()
+
+        messages.success(request, f'Payment request sent to {phone}')
+        return redirect('home')
+
     return render(request, 'payment.html', {'item': item})
