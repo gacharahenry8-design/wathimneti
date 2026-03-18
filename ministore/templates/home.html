@@ -20,12 +20,46 @@
         <li><a href="#">Contact</a></li>
     </ul>
 
+    <form class="search-form" method="GET" action="{% url 'home' %}">
+        <input type="text" name="q" placeholder="Search products..." value="{{ request.GET.q }}">
+        <button type="submit">🔍</button>
+    </form>
+
     <div class="signup-container">
         <a href="{% url 'signup' %}" class="signup-btn">Sign Up</a>
-        <a href="#" class="login-btn">Log In</a>
-        <a href="{% url 'logout' %}" class="login-btn">Log Out</a>
+        {% if user.is_authenticated %}
+            <!-- Cart Icon -->
+            <a href="{% url 'cart_view' %}" class="cart-icon">
+                🛒
+                {% with request.user.cart.cartitem_set.count as count %}
+                    {% if count > 0 %}
+                        <span class="cart-badge">{{ count }}</span>
+                    {% endif %}
+                {% endwith %}
+            </a>
+        <div class="user-menu">
+            <button class="user-avatar-btn">{{ user.username|first|upper }}</button>
+            <div class="dropdown-menu">
+                <div class="dropdown-header">
+                    <strong>{{ user.username }}</strong>
+                    <span>{{ user.email }}</span>
+                </div>
+                <hr>
+                <a href="{% url 'view_account' %}">👤 View Account</a>
+                <a href="{% url 'purchase_history' %}">📦 Purchase History</a>
+                <a href="{% url 'cart_view' %}">🛒 My Cart</a>
+                <hr>
+                <a href="{% url 'logout' %}" class="logout-link">🚪 Log Out</a>
+                <a href="#" onclick="document.getElementById('deleteModal').style.display='flex'" class="delete-link">🗑️ Delete Account</a>
+            </div>
+        </div>
+            {% else %}
+                <a href="{% url 'login' %}" class="login-btn">Log In</a>
+            {% endif %}
     </div>
 </nav>
+
+
 <div class="products-wrapper">
     <h2 class="section-title">Our Products</h2>
     <div class="products-grid">
@@ -35,17 +69,21 @@
                 <img src="{{ item.image.url }}" alt="{{ item.title }}">
             {% endif %}
             <div class="product-info">
-                    <h3>{{ item.title }}</h3>
-                    <p class="category">{{ item.category }}</p>
-                    <p class="description">{{ item.description }}</p>
-                    <p class="price">Ksh {{ item.price }}</p>
+                <h3>{{ item.title }}</h3>
+                <p class="category">{{ item.category }}</p>
+                <p class="description">{{ item.description }}</p>
+                <p class="price">Ksh {{ item.price }}</p>
 
-                        <form action="{% url 'payment' item.id %}" method="POST">
+                    <div style="display:flex; gap:8px;">
+                        <form action="{% url 'add_to_cart' item.id %}" method="POST" style="flex:1;">
                             {% csrf_token %}
-                            <button type="submit" class="add-to-cart">
-                                Pay Now
-                            </button>
+                            <button type="submit" class="add-to-cart">🛒 Add to Cart</button>
                         </form>
+                        <form action="{% url 'payment' item.id %}" method="POST" style="flex:1;">
+                            {% csrf_token %}
+                            <button type="submit" class="add-to-cart" style="background:#5c2e00;">⚡ Buy Now</button>
+                        </form>
+                    </div>
             </div>
         </div>
         {% empty %}
@@ -53,5 +91,75 @@
         {% endfor %}
     </div>
 </div>
+
+<!-- Welcome Popup -->
+<div id="welcomeOverlay" style="
+  display: flex;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+">
+  <div style="
+    background: white;
+    border-radius: 12px;
+    padding: 40px;
+    max-width: 480px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: popIn 0.4s ease;
+  ">
+    <h1 style="color: #8B0000; font-size: 2rem; margin-bottom: 8px;">Welcome to WathiMneti! 🎉</h1>
+    <p style="color: #555; font-size: 1rem; margin-bottom: 24px;">
+      Your one-stop marketplace for the best deals on clothing, electronics, and more.
+      Browse our products and find something you love!
+    </p>
+    <button onclick="closePopup()" style="
+      background: #8B0000;
+      color: #FFD700;
+      border: none;
+      padding: 12px 36px;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    ">Start Shopping</button>
+  </div>
+</div>
+
+<style>
+  @keyframes popIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+  }
+</style>
+
+<script>
+  function closePopup() {
+    document.getElementById('welcomeOverlay').style.display = 'none';
+    sessionStorage.setItem('welcomed', 'true');
+  }
+
+  if (sessionStorage.getItem('welcomed')) {
+    document.getElementById('welcomeOverlay').style.display = 'none';
+  }
+     const avatarBtn = document.querySelector('.user-avatar-btn');
+    const dropdown = document.querySelector('.dropdown-menu');
+
+    if (avatarBtn) {
+        avatarBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdown.classList.toggle('open');
+        });
+
+        document.addEventListener('click', () => {
+            dropdown.classList.remove('open');
+        });
+    }
+</script>
+
 </body>
 </html>

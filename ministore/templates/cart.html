@@ -1,0 +1,154 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart</title>
+    <link rel="stylesheet" href="{% static 'assets/main.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">WathiMneti</div>
+    <ul class="nav-links">
+        <li><a href="{% url 'home' %}">Home</a></li>
+        <li><a href="#">Products</a></li>
+        <li><a href="#">Sell</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+    <form class="search-form" method="GET" action="{% url 'home' %}">
+        <input type="text" name="q" placeholder="Search products..." value="{{ request.GET.q }}">
+        <button type="submit">🔍</button>
+    </form>
+    <div class="signup-container">
+        <a href="{% url 'signup' %}" class="signup-btn">Sign Up</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'cart_view' %}" class="cart-icon">
+                🛒
+                {% with request.user.cart.cartitem_set.count as count %}
+                    {% if count > 0 %}
+                        <span class="cart-badge">{{ count }}</span>
+                    {% endif %}
+                {% endwith %}
+            </a>
+            <div class="user-menu">
+                <button class="user-avatar-btn">{{ user.username|first|upper }}</button>
+                <div class="dropdown-menu">
+                    <div class="dropdown-header">
+                        <strong>{{ user.username }}</strong>
+                        <span>{{ user.email }}</span>
+                    </div>
+                    <hr>
+                    <a href="{% url 'view_account' %}">👤 View Account</a>
+                    <a href="{% url 'purchase_history' %}">📦 Purchase History</a>
+                    <hr>
+                    <a href="{% url 'logout' %}" class="logout-link">🚪 Log Out</a>
+                    <a href="#" onclick="document.getElementById('deleteModal').style.display='flex'" class="delete-link">🗑️ Delete Account</a>
+                </div>
+            </div>
+        {% else %}
+            <a href="{% url 'login' %}" class="login-btn">Log In</a>
+        {% endif %}
+    </div>
+</nav>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+
+<div class="cart-wrapper">
+    <h2 class="section-title">🛒 My Cart</h2>
+
+    {% if cart.cartitem_set.all %}
+        <div class="cart-table-wrapper">
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cart_item in cart.cartitem_set.all %}
+                    <tr>
+                        <td>
+                            {% if cart_item.item.image %}
+                                <img src="{{ cart_item.item.image.url }}" class="history-thumb">
+                            {% endif %}
+                            {{ cart_item.item.title }}
+                        </td>
+                        <td>Ksh {{ cart_item.item.price }}</td>
+                        <td>
+                            <form action="{% url 'update_cart' cart_item.item.id %}" method="POST" style="display:inline;">
+                                {% csrf_token %}
+                                <input type="number" name="quantity" value="{{ cart_item.quantity }}"
+                                    min="1" max="99" class="qty-input"
+                                    onchange="this.form.submit()">
+                            </form>
+                        </td>
+                        <td class="amount">Ksh {{ cart_item.subtotal }}</td>
+                        <td>
+                            <form action="{% url 'remove_from_cart' cart_item.item.id %}" method="POST">
+                                {% csrf_token %}
+                                <button type="submit" class="remove-btn">🗑️ Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Cart Total -->
+        <div class="cart-total">
+          <h3>Total: <span>Ksh {{ cart.total }}</span></h3>
+          <a href="{% url 'home' %}" class="browse-btn" style="margin-right:10px;">← Continue Shopping</a>
+          <a href="{% url 'checkout' %}" class="add-to-cart" style="width:auto; padding:12px 30px; text-decoration:none; display:inline-block;">⚡ Checkout</a>
+        </div>
+
+    {% else %}
+        <div class="empty-history">
+            <p>🛒</p>
+            <h3>Your cart is empty</h3>
+            <p>Add some products and they'll show up here.</p>
+            <a href="{% url 'home' %}" class="browse-btn">Browse Products</a>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Delete Modal -->
+<div id="deleteModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:9999; align-items:center; justify-content:center;">
+    <div style="background:white; border-radius:12px; padding:36px; max-width:400px; width:90%; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.2); border-top:5px solid brown;">
+        <h2 style="color:brown;">⚠️ Delete Account</h2>
+        <p style="color:#555; margin:12px 0 24px;">This action is permanent and cannot be undone. Are you sure?</p>
+        <form method="POST" action="{% url 'delete_account' %}">
+            {% csrf_token %}
+            <button type="submit" style="background:brown; color:gold; padding:12px 28px; border:none; border-radius:8px; font-weight:bold; cursor:pointer; width:100%; font-size:15px;">🗑️ Yes, Delete</button>
+        </form>
+        <button onclick="document.getElementById('deleteModal').style.display='none'" style="margin-top:12px; background:#aaa; color:white; padding:12px 28px; border:none; border-radius:8px; font-weight:bold; cursor:pointer; width:100%; font-size:15px;">Cancel</button>
+    </div>
+</div>
+
+<script>
+    const avatarBtn = document.querySelector('.user-avatar-btn');
+    const dropdown = document.querySelector('.dropdown-menu');
+    if (avatarBtn) {
+        avatarBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdown.classList.toggle('open');
+        });
+        document.addEventListener('click', () => {
+            dropdown.classList.remove('open');
+        });
+    }
+</script>
+
+</body>
+</html>

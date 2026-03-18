@@ -23,13 +23,21 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('', views.home, name='home'),
     path('signup/', views.signup, name='signup'),
-    path('register/', views.signup, name='register'),  # Optional: you may keep one
+    path('register/', views.signup, name='register'),
     path('login/', views.login_view, name='login'),
     path('logout/', views.logout_view, name='logout'),
     path('dashboard/', views.admin_dashboard, name='admin_dashboard'),
     path('item/edit/<int:item_id>/', views.edit_item, name='edit_item'),
     path('item/delete/<int:item_id>/', views.delete_item, name='delete_item'),
     path('payment/<int:id>/', views.payment, name='payment'),
+    path('account/', views.view_account, name='view_account'),
+    path('account/delete/', views.delete_account, name='delete_account'),
+    path('history/', views.purchase_history, name='purchase_history'),
+    path('cart/', views.cart_view, name='cart_view'),
+    path('cart/add/<int:item_id>/', views.add_to_cart, name='add_to_cart'),
+    path('cart/remove/<int:item_id>/', views.remove_from_cart, name='remove_from_cart'),
+    path('cart/update/<int:item_id>/', views.update_cart, name='update_cart'),
+    path('checkout/', views.checkout, name='checkout'),
 ]
 
 if settings.DEBUG:

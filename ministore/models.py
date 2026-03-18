@@ -31,12 +31,12 @@ class Product(models.Model):
 
 class Payment(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
-    item = models.ForeignKey('Item', on_delete=models.SET_NULL, null=True, blank=True)  # ← changed
+    item = models.ForeignKey('Item', on_delete=models.SET_NULL, null=True, blank=True)
     phone = models.CharField(max_length=15)
-    amount = models.DecimalField(max_digits=10, decimal_places=2)  # ← match Item.price type
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
     checkout_request_id = models.CharField(max_length=100, blank=True)
     status = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.phone} - {self.item.title if self.item else 'N/A'}"  # ← .title not .name
+        return f"{self.phone} - {self.item.title if self.item else 'N/A'}"
