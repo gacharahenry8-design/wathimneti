@@ -3,14 +3,13 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Pay with M-Pesa</title>
+    <title>Pay</title>
     <link rel="stylesheet" href="{% static 'assets/main.css' %}">
 </head>
 <body class="payment-viewport">
     <div class="payment-card-centered">
         <h3 class="brand-title">M-Pesa</h3>
         <p class="subtitle">Complete your payment for <strong>{{ item.name }}</strong></p>
-
         <form action="" method="POST">
             {% csrf_token %}
             <div class="field-container">

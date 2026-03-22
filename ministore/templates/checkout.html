@@ -4,28 +4,192 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Checkout</title>
+    <title>Checkout - WathiMneti</title>
     <link rel="stylesheet" href="{% static 'assets/main.css' %}">
+    <script src="https://www.paypal.com/sdk/js?client-id={{ paypal_client_id }}&currency=USD"></script>
+    <style>
+        /* ── Layout ── */
+        .co-page {
+            background: #f5ebe0;
+            min-height: calc(100vh - 70px);
+            padding: 40px 20px;
+        }
+        .co-wrap {
+            max-width: 680px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .co-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px 36px;
+            box-shadow: 0 6px 32px rgba(101,34,0,0.10);
+            border-top: 4px solid brown;
+        }
+        .co-card-title {
+            color: brown;
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin: 0 0 20px;
+        }
+
+        /* ── Order table ── */
+        .co-table { width: 100%; border-collapse: collapse; }
+        .co-table td {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0e0d0;
+            font-size: 14px;
+            color: #555;
+        }
+        .co-table td:last-child { text-align: right; font-weight: 700; color: brown; }
+        .co-total td { font-size: 16px; font-weight: 800; color: brown; border: none; padding-top: 14px; }
+
+        /* ── Tabs ── */
+        .co-tabs { display: flex; gap: 10px; margin-bottom: 22px; }
+        .co-tab {
+            flex: 1;
+            padding: 11px 6px;
+            border: 2px solid #e8d5c4;
+            border-radius: 10px;
+            background: #fdf9f5;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+            color: #a07050;
+            transition: all 0.2s;
+            display: flex; align-items: center; justify-content: center; gap: 5px;
+        }
+        .co-tab:hover   { border-color: brown; color: brown; background: #fff8f0; }
+        .co-tab.active  { border-color: brown; background: #fff8f0; color: brown;
+                          box-shadow: 0 0 0 3px rgba(165,42,42,0.10); }
+
+        /* ── Panels ── */
+        .co-panel         { display: none; }
+        .co-panel.active  { display: block; animation: coFade 0.25s ease both; }
+        @keyframes coFade { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+
+        /* ── Field ── */
+        .co-label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #a07050;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            margin-bottom: 7px;
+        }
+        .co-input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1.5px solid #e8d5c4;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            outline: none;
+            box-sizing: border-box;
+            background: #fffaf6;
+            color: #3a1a00;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .co-input::placeholder { color: #c4a882; }
+        .co-input:focus { border-color: brown; box-shadow: 0 0 0 3px rgba(165,42,42,0.12); background: #fff; }
+
+        /* ── Hint ── */
+        .co-hint {
+            font-size: 0.78rem;
+            color: #a07050;
+            margin: 8px 0 18px;
+            text-align: center;
+        }
+
+        /* ── Buttons ── */
+        .co-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: transform 0.15s, filter 0.15s;
+        }
+        .co-btn:hover  { transform: translateY(-1px); filter: brightness(1.06); }
+        .co-btn:active { transform: translateY(1px); }
+        .co-mpesa  { background: linear-gradient(135deg,#2e7d32,#43a047); color:#fff;
+                     box-shadow: 0 4px 16px rgba(46,125,50,0.28); }
+        .co-airtel { background: linear-gradient(135deg,#c62828,#ef5350); color:#fff;
+                     box-shadow: 0 4px 16px rgba(198,40,40,0.28); }
+
+        /* ── Divider + secure ── */
+        .co-divider { height:1px; background:#f0e0d0; margin: 20px 0 14px; }
+        .co-secure  { text-align:center; font-size:0.72rem; color:#c4a882; }
+
+        /* ── Processing overlay ── */
+        #co-overlay {
+            display: none;
+            position: fixed; inset: 0;
+            background: rgba(60,20,0,0.75);
+            z-index: 99999;
+            align-items: center; justify-content: center;
+        }
+        .co-overlay-box {
+            background: #fff;
+            border-radius: 16px;
+            padding: 44px 52px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+            border-top: 5px solid brown;
+            max-width: 340px; width: 90%;
+        }
+        .co-overlay-box .ov-icon { font-size: 48px; margin-bottom: 14px; }
+        .co-overlay-box h3 { color: brown; font-size: 1.05rem; font-weight: 800; margin: 0 0 8px; }
+        .co-overlay-box p  { color: #a07050; font-size: 0.84rem; margin: 0 0 22px; }
+        .co-dots { display:flex; gap:8px; justify-content:center; }
+        .co-dots span {
+            width:10px; height:10px; border-radius:50%; background:brown;
+            animation: coDot 1s infinite;
+        }
+        .co-dots span:nth-child(2) { animation-delay:.18s; }
+        .co-dots span:nth-child(3) { animation-delay:.36s; }
+        @keyframes coDot {
+            0%,100% { opacity:.2; transform:scale(.75); }
+            50%      { opacity:1;  transform:scale(1.25); }
+        }
+    </style>
 </head>
 <body>
 
+<!-- Processing overlay -->
+<div id="co-overlay">
+    <div class="co-overlay-box">
+        <div class="ov-icon" id="ov-icon">📱</div>
+        <h3 id="ov-title">Payment in Progress</h3>
+        <p id="ov-msg">Please check your phone for a prompt...</p>
+        <div class="co-dots"><span></span><span></span><span></span></div>
+    </div>
+</div>
+
+<!-- Navbar -->
 <nav class="navbar">
     <div class="logo">WathiMneti</div>
-    <ul class="nav-links">
-        <li><a href="{% url 'home' %}">Home</a></li>
-        <li><a href="#">Products</a></li>
-        <li><a href="#">Sell</a></li>
-        <li><a href="#">About</a></li>
-        <li><a href="#">Contact</a></li>
-    </ul>
     <form class="search-form" method="GET" action="{% url 'home' %}">
         <input type="text" name="q" placeholder="Search products..." value="{{ request.GET.q }}">
         <button type="submit">🔍</button>
     </form>
     <div class="signup-container">
-        <a href="{% url 'signup' %}" class="signup-btn">Sign Up</a>
         {% if user.is_authenticated %}
-            <a href="{% url 'cart_view' %}" class="cart-icon">🛒</a>
+            <a href="{% url 'cart_view' %}" class="cart-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="gold" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                {% with request.user.cart.items.count as count %}
+                    {% if count > 0 %}<span class="cart-badge">{{ count }}</span>{% endif %}
+                {% endwith %}
+            </a>
             <div class="user-menu">
                 <button class="user-avatar-btn">{{ user.username|first|upper }}</button>
                 <div class="dropdown-menu">
@@ -36,12 +200,14 @@
                     <hr>
                     <a href="{% url 'view_account' %}">👤 View Account</a>
                     <a href="{% url 'purchase_history' %}">📦 Purchase History</a>
+                    <a href="{% url 'cart_view' %}">🛒 My Cart</a>
                     <hr>
                     <a href="{% url 'logout' %}" class="logout-link">🚪 Log Out</a>
                     <a href="#" onclick="document.getElementById('deleteModal').style.display='flex'" class="delete-link">🗑️ Delete Account</a>
                 </div>
             </div>
         {% else %}
+            <a href="{% url 'signup' %}" class="signup-btn">Sign Up</a>
             <a href="{% url 'login' %}" class="login-btn">Log In</a>
         {% endif %}
     </div>
@@ -49,71 +215,135 @@
 
 {% if messages %}
     {% for message in messages %}
-        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        <div class="alert {% if 'error' in message.tags %}alert-error{% else %}alert-success{% endif %}">
+            {{ message }}
+        </div>
     {% endfor %}
 {% endif %}
 
-<div class="form-wrapper">
-    <div style="width:100%; max-width:500px;">
+<div class="co-page">
+<div class="co-wrap">
 
-        <!-- Order Summary -->
-        <div style="background:white; border-radius:12px; padding:24px; margin-bottom:20px; box-shadow:0 4px 20px rgba(0,0,0,0.08);">
-            <h3 style="color:brown; margin-bottom:16px;">🧾 Order Summary</h3>
+    <!-- Order summary -->
+    <div class="co-card">
+        <h2 class="co-card-title">🧾 Order Summary</h2>
+        <table class="co-table">
             {% for cart_item in cart_items %}
-            <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid #eee; font-size:14px;">
-                <span>{{ cart_item.item.title }} x{{ cart_item.quantity }}</span>
-                <span style="color:brown; font-weight:bold;">Ksh {{ cart_item.subtotal }}</span>
-            </div>
+            <tr>
+                <td>{{ cart_item.item.title }} × {{ cart_item.quantity }}</td>
+                <td>Ksh {{ cart_item.subtotal }}</td>
+            </tr>
             {% endfor %}
-            <div style="display:flex; justify-content:space-between; padding:12px 0; font-size:16px; font-weight:bold;">
-                <span>Total</span>
-                <span style="color:brown;">Ksh {{ cart.total }}</span>
-            </div>
+            <tr class="co-total">
+                <td>Total</td>
+                <td>Ksh {{ cart.total }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Payment method -->
+    <div class="co-card">
+        <h2 class="co-card-title">💳 Choose Payment Method</h2>
+
+        <div class="co-tabs">
+            <button class="co-tab active" onclick="coTab('mpesa',this)">📱 M-Pesa</button>
+            <button class="co-tab"        onclick="coTab('airtel',this)">📲 Airtel Money</button>
+            <button class="co-tab"        onclick="coTab('paypal',this)">🅿️ PayPal</button>
         </div>
 
-        <!-- Payment Form -->
-        <form method="POST" action="{% url 'checkout' %}">
-            {% csrf_token %}
-            <h2 style="color:brown; text-align:center; margin-bottom:20px;">📱 M-Pesa Payment</h2>
+        <!-- M-Pesa -->
+        <div class="co-panel active" id="co-mpesa">
+            <form method="POST" action="{% url 'checkout' %}" onsubmit="coOverlay('mpesa')">
+                {% csrf_token %}
+                <input type="hidden" name="payment_method" value="mpesa">
+                <label class="co-label">M-Pesa Phone Number</label>
+                <input type="tel" name="phone" class="co-input" placeholder="e.g. 254712345678" required>
+                <p class="co-hint">You will receive an STK push prompt on your phone</p>
+                <button type="submit" class="co-btn co-mpesa">📱 Pay with M-Pesa — Ksh {{ cart.total }}</button>
+            </form>
+        </div>
 
-            <label>M-Pesa Phone Number</label>
-            <input type="text" name="phone" placeholder="e.g. 254712345678" required>
+        <!-- Airtel -->
+        <div class="co-panel" id="co-airtel">
+            <form method="POST" action="{% url 'checkout' %}" onsubmit="coOverlay('airtel')">
+                {% csrf_token %}
+                <input type="hidden" name="payment_method" value="airtel">
+                <label class="co-label">Airtel Money Phone Number</label>
+                <input type="tel" name="phone" class="co-input" placeholder="e.g. 254733345678" required>
+                <p class="co-hint">You will receive a payment prompt on your Airtel line</p>
+                <button type="submit" class="co-btn co-airtel">📲 Pay with Airtel Money — Ksh {{ cart.total }}</button>
+            </form>
+        </div>
 
-            <p style="font-size:12px; color:#888; margin-top:-8px;">
-                Enter your number in format: 254XXXXXXXXX
-            </p>
+        <!-- PayPal -->
+        <div class="co-panel" id="co-paypal">
+            <p class="co-hint" style="margin-bottom:12px;">Complete payment securely via PayPal</p>
+            <div id="paypal-button-container"></div>
+        </div>
 
-            <button type="submit">💳 Pay Ksh {{ cart.total }}</button>
-        </form>
+        <div class="co-divider"></div>
+        <p class="co-secure">🔒 Secured by 256-bit SSL encryption</p>
     </div>
+
+</div>
 </div>
 
-<!-- Delete Modal -->
-<div id="deleteModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:9999; align-items:center; justify-content:center;">
-    <div style="background:white; border-radius:12px; padding:36px; max-width:400px; width:90%; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.2); border-top:5px solid brown;">
+<!-- Delete modal -->
+<div id="deleteModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:9999;align-items:center;justify-content:center;">
+    <div style="background:white;border-radius:12px;padding:36px;max-width:400px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.2);border-top:5px solid brown;">
         <h2 style="color:brown;">⚠️ Delete Account</h2>
-        <p style="color:#555; margin:12px 0 24px;">This action is permanent and cannot be undone. Are you sure?</p>
+        <p style="color:#555;margin:12px 0 24px;">This action is permanent and cannot be undone. Are you sure?</p>
         <form method="POST" action="{% url 'delete_account' %}">
             {% csrf_token %}
-            <button type="submit" style="background:brown; color:gold; padding:12px 28px; border:none; border-radius:8px; font-weight:bold; cursor:pointer; width:100%; font-size:15px;">🗑️ Yes, Delete</button>
+            <button type="submit" style="background:brown;color:gold;padding:12px 28px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;width:100%;font-size:15px;">🗑️ Yes, Delete</button>
         </form>
-        <button onclick="document.getElementById('deleteModal').style.display='none'" style="margin-top:12px; background:#aaa; color:white; padding:12px 28px; border:none; border-radius:8px; font-weight:bold; cursor:pointer; width:100%; font-size:15px;">Cancel</button>
+        <button onclick="document.getElementById('deleteModal').style.display='none'" style="margin-top:12px;background:#aaa;color:white;padding:12px 28px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;width:100%;font-size:15px;">Cancel</button>
     </div>
 </div>
 
 <script>
-    const avatarBtn = document.querySelector('.user-avatar-btn');
-    const dropdown = document.querySelector('.dropdown-menu');
-    if (avatarBtn) {
-        avatarBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            dropdown.classList.toggle('open');
-        });
-        document.addEventListener('click', () => {
-            dropdown.classList.remove('open');
-        });
-    }
-</script>
+function coTab(method, btn) {
+    document.querySelectorAll('.co-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.co-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('co-' + method).classList.add('active');
+    btn.classList.add('active');
+}
 
+function coOverlay(method) {
+    const cfg = {
+        mpesa:  { icon:'📱', title:'M-Pesa Payment in Progress',      msg:'Check your phone for an STK push prompt...' },
+        airtel: { icon:'📲', title:'Airtel Money Payment in Progress', msg:'Check your phone for a payment prompt...' },
+    };
+    document.getElementById('ov-icon').textContent  = cfg[method].icon;
+    document.getElementById('ov-title').textContent = cfg[method].title;
+    document.getElementById('ov-msg').textContent   = cfg[method].msg;
+    document.getElementById('co-overlay').style.display = 'flex';
+}
+
+paypal.Buttons({
+    createOrder: function(data, actions) {
+        return actions.order.create({
+            purchase_units: [{ amount: { value: '{{ cart_total_usd }}' }, description: 'WathiMneti Purchase' }]
+        });
+    },
+    onApprove: function(data, actions) {
+        return actions.order.capture().then(function() {
+            document.getElementById('ov-icon').textContent  = '🅿️';
+            document.getElementById('ov-title').textContent = 'PayPal Payment in Progress';
+            document.getElementById('ov-msg').textContent   = 'Finalising your PayPal payment...';
+            document.getElementById('co-overlay').style.display = 'flex';
+            window.location.href = "{% url 'paypal_success' %}?orderID=" + data.orderID;
+        });
+    },
+    onError: function() { alert('PayPal payment failed. Please try again.'); }
+}).render('#paypal-button-container');
+
+const avatarBtn = document.querySelector('.user-avatar-btn');
+const dropdown  = document.querySelector('.dropdown-menu');
+if (avatarBtn) {
+    avatarBtn.addEventListener('click', e => { e.stopPropagation(); dropdown.classList.toggle('open'); });
+    document.addEventListener('click', () => dropdown.classList.remove('open'));
+}
+</script>
 </body>
 </html>

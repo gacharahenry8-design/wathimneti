@@ -4,23 +4,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Purchase History</title>
+    <title>Wathi.Mneti</title>
     <link rel="stylesheet" href="{% static 'assets/main.css' %}">
 </head>
 <body>
 
 <nav class="navbar">
     <div class="logo">WathiMneti</div>
-    <ul class="nav-links">
-        <li><a href="{% url 'home' %}">Home</a></li>
-        <li><a href="#">Products</a></li>
-        <li><a href="#">Sell</a></li>
-        <li><a href="#">About</a></li>
-        <li><a href="#">Contact</a></li>
-    </ul>
+
+    <form class="search-form" method="GET" action="{% url 'home' %}">
+        <input type="text" name="q" placeholder="Search products..." value="{{ request.GET.q }}">
+        <button type="submit">🔍</button>
+    </form>
+
     <div class="signup-container">
-        <a href="{% url 'signup' %}" class="signup-btn">Sign Up</a>
         {% if user.is_authenticated %}
+            <a href="{% url 'cart_view' %}" class="cart-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="gold" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                {% with request.user.cart.items.count as count %}
+                    {% if count > 0 %}
+                        <span class="cart-badge">{{ count }}</span>
+                    {% endif %}
+                {% endwith %}
+            </a>
             <div class="user-menu">
                 <button class="user-avatar-btn">{{ user.username|first|upper }}</button>
                 <div class="dropdown-menu">
@@ -31,16 +41,19 @@
                     <hr>
                     <a href="{% url 'view_account' %}">👤 View Account</a>
                     <a href="{% url 'purchase_history' %}">📦 Purchase History</a>
+                    <a href="{% url 'cart_view' %}">🛒 My Cart</a>
                     <hr>
                     <a href="{% url 'logout' %}" class="logout-link">🚪 Log Out</a>
                     <a href="#" onclick="document.getElementById('deleteModal').style.display='flex'" class="delete-link">🗑️ Delete Account</a>
                 </div>
             </div>
         {% else %}
+            <a href="{% url 'signup' %}" class="signup-btn">Sign Up</a>
             <a href="{% url 'login' %}" class="login-btn">Log In</a>
         {% endif %}
     </div>
 </nav>
+
 
 <!-- Page Content -->
 <div class="history-wrapper">
@@ -89,14 +102,14 @@
             </table>
         </div>
 
-        <!-- Summary -->
+
         <div class="history-summary">
-            <p>Total Purchases: <strong>{{ payments.count }}</strong></p>
-            <p>Total Spent: <strong>Ksh {% for p in payments %}{{ p.amount|add:0 }}{% endfor %}</strong></p>
+                <p>Total Purchases: <strong>{{ payments.count }}</strong></p>
+                <p>Total Spent: <strong>Ksh {{ total_spent|floatformat:2 }}</strong></p>
         </div>
 
     {% else %}
-        <!-- Empty State -->
+
         <div class="empty-history">
             <p>🛒</p>
             <h3>No purchases yet</h3>

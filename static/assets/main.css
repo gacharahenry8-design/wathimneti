@@ -710,3 +710,272 @@ input[readonly] {
 .search-form button:hover {
     color: gold;
 }
+.cart-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    margin-right: 10px;
+    transition: 0.2s;
+}
+
+.cart-icon:hover svg {
+    stroke: #ffd700;
+    transform: scale(1.1);
+}
+
+.cart-icon svg {
+    transition: 0.2s;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: gold;
+    color: brown;
+    border-radius: 50%;
+    font-size: 10px;
+    width: 17px;
+    height: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    border: 2px solid brown;
+}
+
+.checkout-wrapper {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.checkout-card {
+    background: white;
+    border-radius: 14px;
+    padding: 36px;
+    box-shadow: 0 4px 24px rgba(101,34,0,0.09);
+    margin-bottom: 24px;
+    border-top: 4px solid brown;
+}
+
+.checkout-card h2 {
+    color: brown;
+    margin-bottom: 20px;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+/* Override generic form styles for checkout only */
+.checkout-card form {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    max-width: none;
+    gap: 0;
+}
+
+.checkout-card form h2 {
+    display: none;
+}
+
+/* Order summary table */
+.order-summary table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.order-summary td {
+    padding: 10px 0;
+    border-bottom: 1px solid #f0e0d0;
+    font-size: 14px;
+    color: #555;
+}
+
+.order-summary td:last-child {
+    text-align: right;
+    font-weight: 700;
+    color: brown;
+}
+
+.total-row td {
+    font-size: 17px;
+    font-weight: 800;
+    color: brown;
+    border-bottom: none;
+    padding-top: 16px;
+}
+
+/* Payment tabs */
+.payment-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    flex: 1;
+    min-width: 100px;
+    padding: 11px 8px;
+    border: 2px solid #e8d5c4;
+    border-radius: 10px;
+    background: #fdf9f5;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    color: #a07050;
+    transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.tab-btn:hover {
+    border-color: brown;
+    color: brown;
+    transform: translateY(-1px);
+    background: #fff8f0;
+}
+
+.tab-btn.active {
+    border-color: brown;
+    background: #fff8f0;
+    color: brown;
+    box-shadow: 0 0 0 3px rgba(165,42,42,0.1);
+}
+
+/* Input label */
+.input-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #a07050;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    margin-bottom: 8px;
+    margin-top: 4px;
+}
+
+/* Phone input — overrides generic form input */
+.phone-input {
+    width: 100%;
+    padding: 13px 16px !important;
+    border: 1.5px solid #e8d5c4 !important;
+    border-radius: 10px !important;
+    font-size: 0.95rem !important;
+    outline: none;
+    box-sizing: border-box;
+    background: #fffaf6 !important;
+    color: #3a1a00;
+    box-shadow: none !important;
+    margin-bottom: 0;
+}
+
+.phone-input::placeholder { color: #c4a882; }
+
+.phone-input:focus {
+    border-color: brown !important;
+    box-shadow: 0 0 0 3px rgba(165,42,42,0.12) !important;
+    background: #fff !important;
+}
+
+/* Info hint */
+.info-text {
+    font-size: 0.78rem;
+    color: #a07050;
+    margin: 8px 0 18px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: none;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+}
+
+/* Pay buttons — override generic form button */
+.pay-btn {
+    width: 100%;
+    padding: 14px !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-size: 0.95rem !important;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+    margin-top: 4px;
+    box-shadow: none;
+}
+
+.pay-btn:hover  { transform: translateY(-1px); filter: brightness(1.06); background: unset; }
+.pay-btn:active { transform: translateY(1px); }
+
+.mpesa-btn {
+    background: linear-gradient(135deg, #2e7d32, #43a047) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 16px rgba(46,125,50,0.3) !important;
+}
+
+.airtel-btn {
+    background: linear-gradient(135deg, #c62828, #ef5350) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 16px rgba(198,40,40,0.3) !important;
+}
+
+/* Divider and secure note */
+.pay-divider {
+    height: 1px;
+    background: #f0e0d0;
+    margin: 20px 0 14px;
+}
+
+.secure-note {
+    text-align: center;
+    font-size: 0.72rem;
+    color: #c4a882;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+}
+
+/* Processing overlay box */
+.processing-box {
+    background: #fff;
+    border-radius: 16px;
+    padding: 44px 52px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    border-top: 5px solid brown;
+    max-width: 360px;
+    width: 90%;
+}
+
+.processing-box .p-icon { font-size: 48px; margin-bottom: 16px; }
+.processing-box h3      { color: brown; font-size: 1.1rem; margin: 0 0 8px; font-weight: 800; }
+.processing-box p       { color: #a07050; font-size: 0.84rem; margin: 0 0 22px; }
+
+.dots { display: flex; gap: 8px; justify-content: center; }
+.dots span {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: brown;
+    animation: dotBounce 1s infinite;
+}
+.dots span:nth-child(2) { animation-delay: 0.18s; }
+.dots span:nth-child(3) { animation-delay: 0.36s; }
+
+@keyframes dotBounce {
+    0%, 100% { opacity: 0.2; transform: scale(0.75); }
+    50%       { opacity: 1;   transform: scale(1.25); }
+}
